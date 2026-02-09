@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom, #fdeff9, #fbc2eb, #a18cd1);
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+    .container {
+        padding: 40px 20px;
+    }
+    h1 {
+        font-size: 3em;
+        animation: fadeIn 2s ease;
+    }
+    p {
+        font-size: 1.3em;
+        max-width: 720px;
+        margin: 20px auto;
+        animation: fadeIn 3s ease;
+        line-height: 1.6;
+    }
+    .photos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+    }
+    .photos img {
+        width: 220px;
+        border-radius: 22px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        animation: float 4s ease-in-out infinite;
+    }
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall linear infinite;
+        pointer-events: none;
+    }
+    .btn {
+        background: #ff6fae;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 30px;
+        font-size: 1.2em;
+        color: white;
+        cursor: pointer;
+        margin-top: 30px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: transform 0.3s;
+    }
+    .btn:hover {
+        transform: scale(1.05);
+    }
+    .hidden-message {
+        display: none;
+        margin-top: 30px;
+        animation: fadeIn 2s ease;
+    }
+    footer {
+        margin-top: 60px;
+        font-size: 1.2em;
+        opacity: 0.95;
+    }
+    @keyframes fall {
+        to { transform: translateY(110vh); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Valentine 💕</h1>
+    <p>
+        Untuk <b>Khalyza Raihana Shafira</b> 🌷<br><br>
+        Sejak <b>26.06.2026</b>, duniaku terasa lebih lembut karena hadirmu.
+        Kamu bukan hanya seseorang yang aku cintai,
+        tapi juga rumah tempat hatiku selalu ingin pulang.
+    </p>
+
+    <button class="btn" onclick="showMessage()">Klik aku 💕</button>
+
+    <div class="hidden-message" id="secret">
+        <p>
+            Aku mungkin tidak selalu sempurna,
+            tapi satu hal yang pasti:
+            aku akan selalu memilihmu,
+            di hari yang paling bahagia
+            maupun di hari yang paling sulit.
+            <br><br>
+            Terima kasih sudah menjadi kamu,
+            dan mengizinkanku mencintaimu
+            dengan caraku yang sederhana namun tulus 🤍
+        </p>
+    </div>
+
+    <div class="photos">
+        <img src="img1.jpeg">
+        <img src="img2.jpeg">
+        <img src="img3.jpeg">
+        <img src="img4.jpeg">
+        <img src="img5.jpeg">
+        <img src="img6.jpeg">
+    </div>
+
+    <footer>
+        Selamanya milikmu,<br>
+        <b>Rido Febrianta Sitepu ❤️</b>
+    </footer>
+</div>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 300);
+
+    function showMessage() {
+        document.getElementById("secret").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
